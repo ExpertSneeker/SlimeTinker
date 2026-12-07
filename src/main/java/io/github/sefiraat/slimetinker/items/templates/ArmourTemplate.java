@@ -7,9 +7,10 @@ import io.github.sefiraat.slimetinker.utils.ItemUtils;
 import io.github.sefiraat.slimetinker.utils.Keys;
 import io.github.sefiraat.slimetinker.utils.ThemeUtils;
 import io.github.thebusybiscuit.slimefun4.api.items.ItemGroup;
+import io.github.thebusybiscuit.slimefun4.api.items.SlimefunItem;
 import io.github.thebusybiscuit.slimefun4.api.items.SlimefunItemStack;
 import io.github.thebusybiscuit.slimefun4.api.recipes.RecipeType;
-import io.github.thebusybiscuit.slimefun4.implementation.items.blocks.UnplaceableBlock;
+import io.github.thebusybiscuit.slimefun4.core.attributes.NotPlaceable;
 import io.github.thebusybiscuit.slimefun4.libraries.dough.data.persistent.PersistentDataAPI;
 import net.guizhanss.minecraft.slimetinker.utils.LangUtils;
 import net.md_5.bungee.api.ChatColor;
@@ -19,7 +20,13 @@ import org.bukkit.inventory.meta.ItemMeta;
 
 import java.text.MessageFormat;
 
-public class ArmourTemplate extends UnplaceableBlock {
+/**
+ * Tinker armour must not register Slimefun's UnplaceableBlock right-click handler:
+ * that handler cancels every PlayerRightClickEvent, which denies vanilla
+ * hand right-click equipping (and swapping) of the armour piece.
+ * Like {@link ToolTemplate} it stays {@link NotPlaceable} without an ItemUseHandler.
+ */
+public class ArmourTemplate extends SlimefunItem implements NotPlaceable {
 
     public ArmourTemplate(ItemGroup itemGroup, SlimefunItemStack item, RecipeType recipeType, ItemStack[] recipe) {
         super(itemGroup, item, recipeType, recipe);
